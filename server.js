@@ -9,7 +9,7 @@ const archiver = require('archiver');
 const uuidv4 = crypto.randomUUID.bind(crypto);
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 7860;
 
 app.use(cors());
 app.use(express.json());
