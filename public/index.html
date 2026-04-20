@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Video to PNG Converter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TikTok to <span class="highlight">PNG</span></h1>
+            <p>Convert TikTok videos into high-quality image frames effortlessly.</p>
+        </header>
+
+        <main>
+            <section class="card form-section">
+                <form id="convertForm">
+                    <div class="input-group">
+                        <label for="url">TikTok Video URL</label>
+                        <input type="url" id="url" name="url" placeholder="https://www.tiktok.com/@user/video/1234567890" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="input-group">
+                            <label for="startTime">Start Time (seconds)</label>
+                            <input type="number" id="startTime" name="startTime" min="0" step="0.1" placeholder="e.g. 0">
+                        </div>
+                        <div class="input-group">
+                            <label for="endTime">End Time (seconds)</label>
+                            <input type="number" id="endTime" name="endTime" min="0" step="0.1" placeholder="e.g. 5">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fps">Frame Rate (FPS)</label>
+                        <div class="slider-container">
+                            <input type="range" id="fps" name="fps" min="1" max="30" value="5" oninput="this.nextElementSibling.value = this.value">
+                            <output>5</output>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="zipOnly" name="zipOnly">
+                        <label for="zipOnly">Don't display the images, I just want a ZIP file</label>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn-primary">
+                        <span class="btn-text">Convert to PNG!</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </form>
+            </section>
+
+            <section id="resultSection" class="result-section hidden">
+                <div class="result-header">
+                    <h2>Output Images</h2>
+                    <p class="subtitle">Video conversion may take a while, especially for high frame rates.</p>
+                    <div class="actions" id="bulkActions">
+                        <!-- Bulk actions will be injected here if needed -->
+                    </div>
+                </div>
+                
+                <div id="imageGrid" class="image-grid">
+                    <!-- Images will be injected here -->
+                </div>
+
+                <div id="zipResult" class="zip-result hidden">
+                    <a href="#" id="downloadZipBtn" class="btn-primary download-zip" download>Download ZIP Archive</a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
