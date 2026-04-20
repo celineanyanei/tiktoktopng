@@ -5,21 +5,27 @@ RUN apt-get update && \
     apt-get install -y ffmpeg && \
     rm -rf /var/lib/apt/lists/*
 
-# Create app directory
-WORKDIR /usr/src/app
+# Set up a new user named "user" with user ID 1000
+RUN useradd -m -u 1000 user
 
-# Copy package.json and install dependencies
-COPY package*.json ./
+# Switch to the "user" user
+USER user
+
+# Set home to the user's home directory
+ENV HOME=/home/user \
+    PATH=/home/user/.local/bin:$PATH
+
+# Set the working directory to the user's home directory
+WORKDIR $HOME/app
+
+# Copy the current directory contents into the container at $HOME/app setting the owner to the user
+COPY --chown=user package*.json ./
 RUN npm install
 
-# Copy application files
-COPY . .
+COPY --chown=user . .
 
-# Expose port (Hugging Face routes traffic to 7860 by default)
+# Expose port 7860
 EXPOSE 7860
-
-# Ensure directories exist and have proper permissions
-RUN mkdir -p downloads outputs && chmod 777 downloads outputs
 
 # Run the app
 CMD [ "npm", "start" ]
